@@ -1,0 +1,10 @@
+{
+    entry = {
+        bundle = Pura3DPrefs;
+        cell = PSLinkCell;
+        detail = P3DRootListController;
+        icon = icon.png;
+        isController = 1;
+        label = "Pura3D";
+    };
+}

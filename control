@@ -1,0 +1,14 @@
+Package: com.pura3d.tweak
+Name: Pura3D
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Recreates Huawei Pura 90 XMAGE 3D Dynamic Photos, real-time depth-based perspective shift parallax, and 3D object scanning/modeling on iPhone (iOS 7.0 - iOS 27.2 beta 1-2). Supports Rootful, Rootless & RootHide across Camera, Photos & LockScreen with GPU Metal POM shading, multi-tier depth extraction (LiDAR/AVDepthData/Vision/Monocular), 3D mesh reconstruction, and USDZ/OBJ/PLY/MP4 export.
+Maintainer: Hasu
+Author: Hasu
+Section: Tweaks
+Depends: firmware (>= 7.0), mobilesubstrate (>= 0.9.5000) | ellekit
+Recommends: preferenceloader
+Depiction: https://Hasu-01e.github.io/REPO/depictions/com.pura3d.tweak/index.html
+SileoDepiction: https://v.github.io/REPO/depictions/com.pura3d.tweak/sileo.json
+Icon: https://Hasu-01e.github.io/REPO/CydiaIcon.png
+Tag: compatible_min::ios7.0, compatible_max::ios27.2

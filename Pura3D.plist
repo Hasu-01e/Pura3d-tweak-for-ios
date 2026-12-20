@@ -1,0 +1,9 @@
+{
+    Filter = {
+        Bundles = (
+            "com.apple.camera",
+            "com.apple.mobileslideshow",
+            "com.apple.springboard"
+        );
+    };
+}

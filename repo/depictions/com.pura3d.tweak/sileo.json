@@ -1,0 +1,69 @@
+{
+  "minVersion": "0.1",
+  "headerImage": "https://USERNAME.github.io/REPO/assets/banner.png",
+  "tintColor": "#FFD166",
+  "class": "DepictionTabView",
+  "tabs": [
+    {
+      "tabname": "Chi tiết",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Pura3D — Huawei Pura 90 3D Dynamic & 3D Object Scanner",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Tái hiện hoàn chỉnh tính năng **3D Dynamic Photos**, **chuyển dịch góc nhìn theo chiều sâu (Depth-Based Perspective Shift)** và **Quét/Dựng Mô Hình Vật Thể 3D** của **Huawei Pura 90 XMAGE** ngay trên iPhone Jailbreak.\n\n### Tính năng nổi bật\n- **Chụp ảnh 3D Dynamic trong Camera iOS:** Thanh XMAGE nổi (hỗ trợ Liquid Glass iOS 26–27.2) cho phép bật chế độ chụp 3D Dynamic tức thì, tự trích xuất bản đồ chiều sâu và xem lại hiệu ứng 3D ngay sau khi chụp.\n- **Động cơ Metal POM 20 bước (60/120Hz):** Ray-Marched Parallax Occlusion Mapping trên GPU Metal (iOS 8–27.2) kết hợp ánh sáng/đổ bóng động theo góc nghiêng, xóa phông chiều sâu XMAGE Depth Bokeh & ánh viền Holographic Rim; tự động dùng 4-Plane CoreAnimation trên iOS 7.\n- **Động cơ Chiều sâu 4 tầng:** Tự chọn cảm biến LiDAR / Portrait Disparity phần cứng → Vision Foreground Subject Mask (iOS 13–27.2) → Stereo Optical Flow → Monocular Focus/Saliency Guided Filter (iOS 7+).\n- **Quét & Dựng Mô Hình Vật Thể 3D:** Quét 360° dẫn hướng vòng radar Gyro trên mọi iPhone, 1-Chạm 3D Relief, và LiDAR Pro Mesh thực. Trình xem 3D tương tác (Thực tế / Hologram / Lưới / Đám mây điểm).\n- **Hình nền Màn hình khóa 3D Parallax:** Đặt bất kỳ ảnh 3D nào làm nền Màn hình khóa chuyển động theo con quay hồi chuyển, áp dụng không cần Respring, tự ngủ khi tắt màn hình.\n- **Xuất tệp đa chuẩn:** Xuất Apple AR Quick Look (`.usdz`), Wavefront (`.obj + .mtl + .png`), Point Cloud (`.ply`) và Video 3D Dynamic `.mp4` 60FPS."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Thông tin tương thích"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Phiên bản",
+          "text": "1.0.0"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "iOS hỗ trợ",
+          "text": "iOS 7.0 – iOS 27.2 beta 1–2"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Môi trường Jailbreak",
+          "text": "Rootful · Rootless · RootHide"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Ứng dụng tích hợp",
+          "text": "Camera · Photos · LockScreen (SpringBoard)"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Mã nguồn GitHub",
+          "action": "https://github.com/USERNAME/REPO"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "v1.0.0 — Pura 90 XMAGE 3D Edition"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Ra mắt **Pura3D** hỗ trợ xuyên suốt **iOS 7.0 – iOS 27.2 beta 1–2** trên **Rootful (`iphoneos-arm`)**, **Rootless (`iphoneos-arm64`)** và **RootHide (`iphoneos-arm64e`)**.\n- Động cơ Metal POM 20 bước + 4-Plane CoreAnimation cho iOS 7.\n- Động cơ chiều sâu 4 tầng (LiDAR/AVDepthData, Vision Subject, Stereo, Monocular Guided).\n- Studio Quét 3D 360° + LiDAR Mesh + Xuất USDZ/OBJ/PLY/MP4 60FPS & Hình nền Màn hình khóa 3D."
+        }
+      ]
+    }
+  ]
+}

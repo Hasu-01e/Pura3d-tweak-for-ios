@@ -1,0 +1,31 @@
+<package>
+  <id>com.pura3d.tweak</id>
+  <name>Pura3D</name>
+  <version>1.0.0</version>
+  <compatibility>
+    <firmware>
+      <miniOS>7.0</miniOS>
+      <maxiOS>27.2</maxiOS>
+      <otherVersions>supported</otherVersions>
+    </firmware>
+  </compatibility>
+  <dependencies>
+    <package>mobilesubstrate | ellekit</package>
+  </dependencies>
+  <shortDescription>Tái hiện Huawei Pura 90 3D Dynamic Photo, Depth Parallax 3D &amp; Quét/Dựng Mô Hình Vật Thể 3D trên iPhone (Rootful, Rootless &amp; RootHide).</shortDescription>
+  <descriptionlist>
+    <description>Hỗ trợ iPhone từ iOS 7.0 đến iOS 27.2 beta 1–2 trên cả Rootful (iphoneos-arm), Rootless (iphoneos-arm64) và RootHide (iphoneos-arm64e).</description>
+    <description>Camera &amp; Photos: Thanh Pura 90 XMAGE 3D Dynamic, trích xuất chiều sâu 4 tầng (LiDAR/AVDepthData, Vision Subject Mask, Stereo, Monocular), xem Parallax 3D thời gian thực 60/120Hz trên Metal POM hoặc 4-Plane CoreAnimation (iOS 7).</description>
+    <description>Quét &amp; Dựng Mô Hình 3D: Quét 360° dẫn hướng vòng radar Gyro không cần LiDAR, 1-Chạm 3D Relief, và LiDAR Pro Mesh. Hỗ trợ xuất .usdz (AR Quick Look), .obj/.mtl, .ply và Video 3D MP4 60FPS.</description>
+    <description>LockScreen 3D: Đặt mọi ảnh 3D làm hình nền Màn hình khóa chuyển động theo góc nghiêng (không cần Respring, tự ngủ khi tắt màn hình).</description>
+  </descriptionlist>
+  <changelog>
+    <change>v1.0.0: Phát hành đa kiến trúc Rootful / Rootless / RootHide cho iOS 7.0 – iOS 27.2 beta 1–2.</change>
+  </changelog>
+  <links>
+    <link>
+      <name>GitHub Repository</name>
+      <url>https://github.com/USERNAME/REPO</url>
+    </link>
+  </links>
+</package>

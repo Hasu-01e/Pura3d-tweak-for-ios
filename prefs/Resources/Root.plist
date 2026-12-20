@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>title</key>
+    <string>Pura3D</string>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Huawei Pura 90 · 3D Dynamic &amp; 3D Scanner</string>
+            <key>footerText</key>
+            <string>Tương thích iOS 7.0 – iOS 27.2 beta 1–2 (Rootful · Rootless · RootHide). Thay đổi có hiệu lực ngay không cần Respring.</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enabled</string>
+            <key>label</key>
+            <string>Bật Pura3D</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enableCameraMode</string>
+            <key>label</key>
+            <string>Chế độ Pura 90 3D &amp; Quét 3D trong Camera</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enablePhotos3DViewer</string>
+            <key>label</key>
+            <string>Nút Xem 3D Dynamic trong Photos</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>autoActivate3DInPhotos</string>
+            <key>label</key>
+            <string>Tự nhận diện ảnh Chân dung / Pura3D</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enableLockScreen3DWallpaper</string>
+            <key>label</key>
+            <string>Hình nền Màn hình khóa 3D Parallax</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/lockscreenChanged</string>
+        </dict>
+
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Động cơ Parallax &amp; Ánh sáng XMAGE</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSLinkListCell</string>
+            <key>default</key>
+            <integer>0</integer>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>detail</key>
+            <string>PSListItemsController</string>
+            <key>key</key>
+            <string>defaultMotionMode</string>
+            <key>label</key>
+            <string>Chế độ chuyển động mặc định</string>
+            <key>validTitles</key>
+            <array>
+                <string>Con quay hồi chuyển (Gyro Live)</string>
+                <string>Quỹ đạo 3D (Orbit Loop)</string>
+                <string>Lắc lập thể (3D Wiggle)</string>
+                <string>Zoom chiều sâu (Vertigo Dolly)</string>
+                <string>Kéo tay thủ công (Touch Drag)</string>
+            </array>
+            <key>validValues</key>
+            <array>
+                <integer>0</integer>
+                <integer>1</integer>
+                <integer>2</integer>
+                <integer>3</integer>
+                <integer>4</integer>
+            </array>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSLinkListCell</string>
+            <key>default</key>
+            <integer>0</integer>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>detail</key>
+            <string>PSListItemsController</string>
+            <key>key</key>
+            <string>renderQuality</string>
+            <key>label</key>
+            <string>Chất lượng kết xuất GPU</string>
+            <key>validTitles</key>
+            <array>
+                <string>Tự động (Metal POM / iOS 7 Layer)</string>
+                <string>Ultra (20-Step POM + Bokeh + Light)</string>
+                <string>Smooth (12-Step POM Tiết kiệm pin)</string>
+                <string>CoreAnimation 4-Plane (Tương thích cổ)</string>
+            </array>
+            <key>validValues</key>
+            <array>
+                <integer>0</integer>
+                <integer>1</integer>
+                <integer>2</integer>
+                <integer>3</integer>
+            </array>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSliderCell</string>
+            <key>default</key>
+            <real>1.05</real>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>depthIntensity</string>
+            <key>min</key>
+            <real>0.2</real>
+            <key>max</key>
+            <real>2.5</real>
+            <key>showValue</key>
+            <true/>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSliderCell</string>
+            <key>default</key>
+            <real>1.15</real>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>gyroSensitivity</string>
+            <key>min</key>
+            <real>0.3</real>
+            <key>max</key>
+            <real>2.5</real>
+            <key>showValue</key>
+            <true/>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enableDynamicLighting</string>
+            <key>label</key>
+            <string>Ánh sáng &amp; Đổ bóng động theo góc nghiêng</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enableDepthBokeh</string>
+            <key>label</key>
+            <string>Xóa phông chiều sâu (XMAGE Depth Bokeh)</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>enableEdgeGlow</string>
+            <key>label</key>
+            <string>Ánh viền 3D Holographic Rim</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <false/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>invertParallaxAxis</string>
+            <key>label</key>
+            <string>Đảo ngược hướng nghiêng Parallax</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Quét Vật Thể &amp; Dựng Mô Hình 3D</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>preferLiDARWhenAvailable</string>
+            <key>label</key>
+            <string>Ưu tiên cảm biến LiDAR (iPhone Pro)</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>closeBackShell</string>
+            <key>label</key>
+            <string>Đóng khối mặt sau mô hình 3D (Watertight)</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>exportAnimatedVideo60FPS</string>
+            <key>label</key>
+            <string>Xuất Video 3D Dynamic MP4 60FPS</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/prefsChanged</string>
+        </dict>
+
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Màn hình khóa 3D &amp; Hệ thống</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.pura3d.tweak</string>
+            <key>key</key>
+            <string>lockScreenPauseOnLowPower</string>
+            <key>label</key>
+            <string>Tạm dừng 3D Khóa khi bật Chế độ Nguồn điện thấp</string>
+            <key>PostNotification</key>
+            <string>com.pura3d.tweak/lockscreenChanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Gỡ Hình nền Màn hình khóa 3D</string>
+            <key>action</key>
+            <string>clearLockScreenWallpaper</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Respring (Khởi động lại SpringBoard)</string>
+            <key>action</key>
+            <string>respringDevice</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Khôi phục cài đặt mặc định</string>
+            <key>action</key>
+            <string>resetPreferences</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Mở Trang APT Repo (Sileo / Zebra / Cydia / Saily)</string>
+            <key>action</key>
+            <string>openAPTRepoPage</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Mã nguồn GitHub (Pura3D)</string>
+            <key>action</key>
+            <string>openGitHubRepo</string>
+        </dict>
+    </array>
+</dict>
+</plist>

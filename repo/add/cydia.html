@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Pura3D to Cydia</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #05070e; color: #fff; text-align: center; padding: 64px 20px; }
+    a.btn { display: inline-block; margin-top: 20px; padding: 14px 28px; border-radius: 14px; background: #8c5c34; color: #fff; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h2>Đang mở Cydia…</h2>
+  <p>Nếu Cydia không tự mở, hãy chạm nút bên dưới:</p>
+  <a id="go" class="btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://USERNAME.github.io/REPO/">Mở trong Cydia</a>
+  <script>
+    var repo = window.location.origin + window.location.pathname.replace(/add\/cydia\.html$/, "");
+    if (!/^https?:\/\//i.test(repo)) repo = "https://USERNAME.github.io/REPO/";
+    var target = "cydia://url/https://cydia.saurik.com/api/share#?source=" + encodeURIComponent(repo);
+    document.getElementById("go").href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>

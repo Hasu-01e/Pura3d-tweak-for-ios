@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pura3D — Huawei Pura 90 3D Dynamic &amp; 3D Scanner APT Repo</title>
+  <link rel="icon" type="image/png" href="CydiaIcon.png">
+  <style>
+    :root {
+      --bg: #05070e;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f4f7ff;
+      --muted: #9aa7c4;
+      --gold: #ffd166;
+      --cyan: #36e2ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(880px 460px at 14% -8%, rgba(54,226,255,0.22), transparent 60%),
+        radial-gradient(820px 460px at 86% 0%, rgba(255,209,102,0.20), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+    }
+    .icon {
+      width: 92px; height: 92px; border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(54, 226, 255, 0.34), 0 0 28px rgba(255, 209, 102, 0.25);
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+    .tagline { color: var(--muted); font-size: 15px; margin: 8px auto 18px; max-width: 640px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(54,226,255,0.14); border: 1px solid rgba(54,226,255,0.38); color: #9ceeff;
+    }
+    .pill.gold { background: rgba(255,209,102,0.16); border-color: rgba(255,209,102,0.45); color: #ffe39b; }
+    .pill.green { background: rgba(48,209,88,0.14); border-color: rgba(48,209,88,0.40); color: #9df5b4; }
+    .grid-btn {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px; margin: 20px 0 16px;
+    }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 16px; border-radius: 16px; text-decoration: none;
+      font-weight: 700; font-size: 15px; color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-sileo { background: linear-gradient(135deg, #27c5c3, #1789d4); }
+    .btn-zebra { background: linear-gradient(135deg, #323642, #181a20); }
+    .btn-cydia { background: linear-gradient(135deg, #9b6b43, #684225); }
+    .btn-saily { background: linear-gradient(135deg, #24c668, #0e8a45); }
+    .url-box {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(0,0,0,0.38); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 14px; margin-top: 12px;
+    }
+    .url-box code { flex: 1; text-align: left; font-size: 13px; color: #c9dcff; overflow-x: auto; white-space: nowrap; }
+    .copy-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      padding: 7px 14px; border-radius: 10px; font-weight: 600; cursor: pointer;
+    }
+    .section {
+      margin-top: 22px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .section h2 { font-size: 19px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: var(--muted); font-weight: 600; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .feat {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px;
+    }
+    .feat h3 { font-size: 15px; margin-bottom: 6px; color: var(--gold); }
+    .feat p { font-size: 13px; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    footer a { color: #9ceeff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="hero-card" class="hero">
+      <img class="icon" src="CydiaIcon.png" alt="Pura3D">
+      <h1>Pura3D Repo</h1>
+      <p class="tagline">
+        Tái hiện <strong>Huawei Pura 90 XMAGE 3D Dynamic Photos</strong>, hiệu ứng chiều sâu góc nhìn <strong>Parallax 3D thời gian thực</strong>,
+        và <strong>Quét / Dựng Mô Hình Vật Thể 3D</strong> ngay trên iPhone Jailbreak (Camera · Photos · LockScreen).
+      </p>
+      <div class="badges">
+        <span class="pill">iOS 7.0 – iOS 27.2 beta 1–2</span>
+        <span class="pill gold">Rootful · Rootless · RootHide</span>
+        <span class="pill green">v1.0.0 · Metal POM + LiDAR + 360° Scan</span>
+      </div>
+
+      <div class="grid-btn">
+        <a id="btn-sileo" class="btn btn-sileo" href="sileo://source/https://USERNAME.github.io/REPO/">➕ Add to Sileo</a>
+        <a id="btn-zebra" class="btn btn-zebra" href="zbra://sources/add/https://USERNAME.github.io/REPO/">🦓 Add to Zebra</a>
+        <a id="btn-cydia" class="btn btn-cydia" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://USERNAME.github.io/REPO/">📦 Add to Cydia</a>
+        <a id="btn-saily" class="btn btn-saily" href="apt-repo://https://USERNAME.github.io/REPO/">⛵ Add to Saily</a>
+      </div>
+
+      <div class="url-box">
+        <code id="repo-url">https://USERNAME.github.io/REPO/</code>
+        <button class="copy-btn" onclick="copyRepo()">Sao chép URL</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📱 Ma trận tương thích (Tự động chọn kiến trúc gói)</h2>
+      <table>
+        <thead>
+          <tr><th>Chế độ Jailbreak</th><th>Kiến trúc APT</th><th>Phạm vi iOS</th><th>Trình quản lý gói</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Rootful</strong></td><td><code>iphoneos-arm</code></td><td>iOS 7.0 – iOS 16.x</td><td>Cydia, Zebra, Sileo (Pangu, unc0ver, checkra1n, palera1n)</td></tr>
+          <tr><td><strong>Rootless</strong></td><td><code>iphoneos-arm64</code></td><td>iOS 15.0 – iOS 27.2 beta 2</td><td>Sileo, Zebra, Saily (Dopamine, palera1n, NathanLR)</td></tr>
+          <tr><td><strong>RootHide</strong></td><td><code>iphoneos-arm64e</code></td><td>iOS 15.0 – iOS 27.2 beta 2</td><td>Sileo, Zebra, Saily (Dopamine-roothide, RootHide Bootstrap)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>✨ Tính năng Pura 90 3D nổi bật</h2>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>✦ Chụp 3D Dynamic trong Camera</h3>
+          <p>Thanh XMAGE nổi ngay trong Camera gốc iOS (hỗ trợ Liquid Glass iOS 26–27.2): chụp ảnh tự động trích xuất chiều sâu &amp; xem ngay hiệu ứng 3D nổi khối.</p>
+        </div>
+        <div class="feat">
+          <h3>🌀 Metal POM Parallax 60/120Hz</h3>
+          <p>Ray-Marched Parallax Occlusion Mapping 20 bước trên GPU Metal (iOS 8–27.2) + 4-Plane CoreAnimation (iOS 7), phản hồi nghiêng Gyro, Orbit, Wiggle, Dolly-Zoom &amp; Chạm.</p>
+        </div>
+        <div class="feat">
+          <h3>🧠 Động cơ Chiều Sâu 4 Tầng</h3>
+          <p>Tự động chọn: LiDAR / AVDepthData phần cứng → Vision Subject Mask (iOS 13–27.2) → Stereo Optical Flow → Monocular Focus/Saliency Guided Filter (iOS 7+).</p>
+        </div>
+        <div class="feat">
+          <h3>⬡ Quét &amp; Dựng Mô Hình Vật Thể 3D</h3>
+          <p>Quét 360° dẫn hướng vòng radar Gyro trên mọi iPhone, chế độ 1-Chạm 3D Relief, và LiDAR Pro Mesh thực. Xem lưới Thực tế / Hologram / Wireframe / Đám mây điểm.</p>
+        </div>
+        <div class="feat">
+          <h3>🔒 Hình nền Màn hình khóa 3D</h3>
+          <p>Biến mọi ảnh 3D thành hình nền Màn hình khóa Parallax nghiêng theo cổ tay (iOS 7–27.2), tự ngủ khi tắt màn hình / Nguồn điện thấp, áp dụng không cần Respring.</p>
+        </div>
+        <div class="feat">
+          <h3>🎬 Xuất USDZ, OBJ, PLY &amp; MP4 60FPS</h3>
+          <p>Xuất mô hình 3D chuẩn AR Quick Look (<code>.usdz</code>), Blender (<code>.obj + .mtl</code>), Point Cloud (<code>.ply</code>) và Video 3D Dynamic <code>.mp4</code> 60FPS thẳng vào Ảnh.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Package ID: <code>com.pura3d.tweak</code> · <a href="depictions/com.pura3d.tweak/index.html">Xem Depiction chi tiết</a> · <a href="https://github.com/USERNAME/REPO">GitHub Source</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var url = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
+      if (!url.endsWith("/")) url += "/";
+      if (/^https?:\/\//i.test(url)) {
+        document.getElementById("repo-url").textContent = url;
+        document.getElementById("btn-sileo").href = "sileo://source/" + url;
+        document.getElementById("btn-zebra").href = "zbra://sources/add/" + url;
+        document.getElementById("btn-cydia").href = "cydia://url/https://cydia.saurik.com/api/share#?source=" + encodeURIComponent(url);
+        document.getElementById("btn-saily").href = "apt-repo://" + url;
+      }
+      window.copyRepo = function () {
+        var txt = document.getElementById("repo-url").textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(function () { alert("Đã sao chép: " + txt); });
+        } else {
+          prompt("Sao chép URL repo:", txt);
+        }
+      };
+      // Subtle interactive 3D tilt on hero card
+      var card = document.getElementById("hero-card");
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        var ny = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        card.style.transform = "perspective(900px) rotateX(" + ny + "deg) rotateY(" + nx + "deg)";
+      });
+      card.addEventListener("mouseleave", function () {
+        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+    })();
+  </script>
+</body>
+</html>
