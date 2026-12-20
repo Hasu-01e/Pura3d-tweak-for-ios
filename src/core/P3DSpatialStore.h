@@ -36,8 +36,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Saves and loads the active Pura 90 3D Dynamic LockScreen Wallpaper (RGB + Depth map).
 - (BOOL)setLockScreenWallpaperImage:(UIImage *)image depthMap:(UIImage *)depthMap;
-- (BOOL)loadLockScreenWallpaperImage:(UIImage * _Nullable * _Nonnull)outImage
-                            depthMap:(UIImage * _Nullable * _Nonnull)outDepth;
+- (BOOL)loadLockScreenWallpaperImage:(UIImage * _Nullable * _Nullable)outImage
+                            depthMap:(UIImage * _Nullable * _Nullable)outDepth;
 - (void)clearLockScreenWallpaper;
 
 /// Quick visual perceptual hash for matching photos across processes even without PHAsset ID (iOS 7 compatible).

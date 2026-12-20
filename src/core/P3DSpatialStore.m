@@ -183,7 +183,8 @@
     return NO;
 }
 
-- (BOOL)loadLockScreenWallpaperImage:(UIImage * _Nullable *)outImage depthMap:(UIImage * _Nullable *)outDepth {
+- (BOOL)loadLockScreenWallpaperImage:(UIImage * _Nullable * _Nullable)outImage
+                            depthMap:(UIImage * _Nullable * _Nullable)outDepth {
     NSString *dir = [self lockScreenDirectoryPath];
     NSString *imgPath = [dir stringByAppendingPathComponent:@"wallpaper.jpg"];
     NSString *depthPath = [dir stringByAppendingPathComponent:@"wallpaper_depth.png"];
@@ -204,20 +205,20 @@
 
 + (NSString *)quickFingerprintForImage:(UIImage *)image {
     if (!image || !image.CGImage) return @"";
-    const int w = 8, h = 8;
-    uint8_t pixels[w * h];
+    enum { kP3DFPWidth = 8, kP3DFPHeight = 8 };
+    uint8_t pixels[kP3DFPWidth * kP3DFPHeight];
     CGColorSpaceRef gray = CGColorSpaceCreateDeviceGray();
-    CGContextRef ctx = CGBitmapContextCreate(pixels, w, h, 8, w, gray, kCGImageAlphaNone);
+    CGContextRef ctx = CGBitmapContextCreate(pixels, kP3DFPWidth, kP3DFPHeight, 8, kP3DFPWidth, gray, kCGImageAlphaNone);
     CGColorSpaceRelease(gray);
     if (!ctx) return @"";
-    CGContextDrawImage(ctx, CGRectMake(0, 0, w, h), image.CGImage);
+    CGContextDrawImage(ctx, CGRectMake(0, 0, kP3DFPWidth, kP3DFPHeight), image.CGImage);
     CGContextRelease(ctx);
 
     uint32_t sum = 0;
-    for (int i = 0; i < w * h; i++) sum += pixels[i];
-    uint8_t avg = (uint8_t)(sum / (w * h));
+    for (int i = 0; i < kP3DFPWidth * kP3DFPHeight; i++) sum += pixels[i];
+    uint8_t avg = (uint8_t)(sum / (kP3DFPWidth * kP3DFPHeight));
     uint64_t bits = 0;
-    for (int i = 0; i < w * h; i++) {
+    for (int i = 0; i < kP3DFPWidth * kP3DFPHeight; i++) {
         if (pixels[i] >= avg) bits |= (1ULL << i);
     }
     return [NSString stringWithFormat:@"%016llx", (unsigned long long)bits];

@@ -16,7 +16,7 @@ typedef NS_ENUM(NSInteger, P3DScanMode) {
     P3DScanModeLiDAR    = 2
 };
 
-static const int kP3DOrbitSectors = 18;
+#define P3D_ORBIT_SECTORS 18
 
 #pragma mark - Holographic 3D Scan Ring Overlay
 
@@ -60,9 +60,9 @@ static const int kP3DOrbitSectors = 18;
     CGContextStrokePath(ctx);
 
     // 3. 18-sector 360-degree orbit coverage ring (Pura 90 Object Scan guidance)
-    CGFloat step = (CGFloat)(2.0 * M_PI / kP3DOrbitSectors);
+    CGFloat step = (CGFloat)(2.0 * M_PI / P3D_ORBIT_SECTORS);
     CGFloat gap = 0.055;
-    for (int i = 0; i < kP3DOrbitSectors; i++) {
+    for (int i = 0; i < P3D_ORBIT_SECTORS; i++) {
         CGFloat a0 = -M_PI_2 + i * step + gap;
         CGFloat a1 = -M_PI_2 + (i + 1) * step - gap;
         BOOL hit = ((self.capturedMask & (1u << i)) != 0);
@@ -383,7 +383,7 @@ static const int kP3DOrbitSectors = 18;
 
     // Auto-capture keyframes as user orbits around the object in 360° mode
     if (self.scanMode == P3DScanModeOrbit360 && self.isOrbitRecording) {
-        int sector = ((int)floor(relYaw / (2.0 * M_PI) * kP3DOrbitSectors)) % kP3DOrbitSectors;
+        int sector = ((int)floor(relYaw / (2.0 * M_PI) * P3D_ORBIT_SECTORS)) % P3D_ORBIT_SECTORS;
         NSTimeInterval now = CACurrentMediaTime();
         if (((self.sectorMask & (1u << sector)) == 0) && (now - self.lastAutoSampleTime > 0.35)) {
             UIImage *frame = nil;
@@ -396,7 +396,7 @@ static const int kP3DOrbitSectors = 18;
                 P3DHaptic(0);
                 [self updateTelemetry];
                 self.buildButton.hidden = NO;
-                if (self.capturedFrames.count >= kP3DOrbitSectors) {
+                if (self.capturedFrames.count >= P3D_ORBIT_SECTORS) {
                     self.isOrbitRecording = NO;
                     [self build3DModelTapped];
                 }
@@ -407,9 +407,9 @@ static const int kP3DOrbitSectors = 18;
 
 - (void)updateTelemetry {
     NSUInteger cnt = self.capturedFrames.count;
-    NSInteger pct = (NSInteger)MIN(100, round((double)cnt / (double)kP3DOrbitSectors * 100.0));
+    NSInteger pct = (NSInteger)MIN(100, round((double)cnt / (double)P3D_ORBIT_SECTORS * 100.0));
     self.telemetryLabel.text = [NSString stringWithFormat:@"PURA 90 · 3D OBJECT SCANNER\n%lu/%d Góc (%ld%%) · %@",
-                                (unsigned long)cnt, kP3DOrbitSectors, (long)pct,
+                                (unsigned long)cnt, P3D_ORBIT_SECTORS, (long)pct,
                                 self.isOrbitRecording ? @"ĐANG QUÉT" : @"SẴN SÀNG"];
 }
 

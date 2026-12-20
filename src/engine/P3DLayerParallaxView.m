@@ -2,7 +2,7 @@
 #import <QuartzCore/QuartzCore.h>
 #import <math.h>
 
-static const int kP3DPlaneCount = 4;
+#define P3D_PLANE_COUNT 4
 
 @interface P3DLayerParallaxView ()
 @property (nonatomic, strong) UIView *stageView;
@@ -29,8 +29,8 @@ static const int kP3DPlaneCount = 4;
         _stageView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
         [self addSubview:_stageView];
 
-        NSMutableArray<UIImageView *> *views = [NSMutableArray arrayWithCapacity:kP3DPlaneCount];
-        for (int i = 0; i < kP3DPlaneCount; i++) {
+        NSMutableArray<UIImageView *> *views = [NSMutableArray arrayWithCapacity:P3D_PLANE_COUNT];
+        for (int i = 0; i < P3D_PLANE_COUNT; i++) {
             UIImageView *iv = [[UIImageView alloc] initWithFrame:self.bounds];
             iv.contentMode = UIViewContentModeScaleAspectFit;
             iv.clipsToBounds = NO;
@@ -103,13 +103,13 @@ static const int kP3DPlaneCount = 4;
     CGColorSpaceRelease(grayCS);
 
     // 4 overlapping depth bands: plane 0 is full opaque base background so zero holes ever appear!
-    const float bandMin[kP3DPlaneCount] = { 0.00f, 0.28f, 0.54f, 0.76f };
+    const float bandMin[P3D_PLANE_COUNT] = { 0.00f, 0.28f, 0.54f, 0.76f };
     const float feather = 0.14f;
 
-    NSMutableArray<UIImage *> *slices = [NSMutableArray arrayWithCapacity:kP3DPlaneCount];
+    NSMutableArray<UIImage *> *slices = [NSMutableArray arrayWithCapacity:P3D_PLANE_COUNT];
     uint8_t *outBuf = (uint8_t *)malloc(count * 4);
     if (outBuf) {
-        for (int p = 0; p < kP3DPlaneCount; p++) {
+        for (int p = 0; p < P3D_PLANE_COUNT; p++) {
             for (size_t i = 0; i < count; i++) {
                 float d = (float)depth[i] / 255.0f;
                 float a = 1.0f;
@@ -145,7 +145,7 @@ static const int kP3DPlaneCount = 4;
 - (void)setImage:(UIImage *)image depthMap:(UIImage *)depthMap {
     self.sourceImage = image;
     self.planeImages = [self sliceImage:image withDepth:depthMap];
-    for (int i = 0; i < kP3DPlaneCount; i++) {
+    for (int i = 0; i < P3D_PLANE_COUNT; i++) {
         self.planeViews[i].image = (i < (int)self.planeImages.count) ? self.planeImages[i] : nil;
     }
     [self renderWithTilt:self.lastTilt dolly:self.lastDolly];
@@ -154,17 +154,17 @@ static const int kP3DPlaneCount = 4;
 - (void)renderWithTilt:(CGPoint)tilt dolly:(CGFloat)dolly {
     self.lastTilt = tilt;
     self.lastDolly = dolly;
-    if (self.planeViews.count < kP3DPlaneCount) return;
+    if (self.planeViews.count < P3D_PLANE_COUNT) return;
 
     CGFloat w = MAX(1.0, self.bounds.size.width);
     CGFloat h = MAX(1.0, self.bounds.size.height);
     CGFloat maxShift = MIN(w, h) * 0.048 * self.depthIntensity;
 
-    const CGFloat planeDepth[kP3DPlaneCount] = { 0.12, 0.42, 0.72, 0.96 };
+    const CGFloat planeDepth[P3D_PLANE_COUNT] = { 0.12, 0.42, 0.72, 0.96 };
 
     [CATransaction begin];
     [CATransaction setDisableActions:YES];
-    for (int i = 0; i < kP3DPlaneCount; i++) {
+    for (int i = 0; i < P3D_PLANE_COUNT; i++) {
         CGFloat rel = planeDepth[i] - self.focusPlane;
         CGFloat tx = tilt.x * maxShift * rel;
         CGFloat ty = tilt.y * maxShift * rel;
@@ -194,14 +194,14 @@ static const int kP3DPlaneCount = 4;
     CGFloat w = MAX(32.0, floor(size.width));
     CGFloat h = MAX(32.0, floor(size.height));
     CGFloat maxShift = MIN(w, h) * 0.048 * self.depthIntensity;
-    const CGFloat planeDepth[kP3DPlaneCount] = { 0.12, 0.42, 0.72, 0.96 };
+    const CGFloat planeDepth[P3D_PLANE_COUNT] = { 0.12, 0.42, 0.72, 0.96 };
 
     UIGraphicsBeginImageContextWithOptions(CGSizeMake(w, h), YES, 1.0);
     CGContextRef ctx = UIGraphicsGetCurrentContext();
     [[UIColor blackColor] setFill];
     CGContextFillRect(ctx, CGRectMake(0, 0, w, h));
 
-    for (NSUInteger i = 0; i < self.planeImages.count && i < (NSUInteger)kP3DPlaneCount; i++) {
+    for (NSUInteger i = 0; i < self.planeImages.count && i < (NSUInteger)P3D_PLANE_COUNT; i++) {
         UIImage *img = self.planeImages[i];
         CGFloat rel = planeDepth[i] - self.focusPlane;
         CGFloat tx = tilt.x * maxShift * rel;

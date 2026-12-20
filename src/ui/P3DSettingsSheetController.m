@@ -65,7 +65,7 @@
         case 0: return 5;
         case 1: return 6;
         case 2: return 4;
-        case 3: return MAX(1, (NSInteger)MIN(8, self.savedRecords.count));
+        case 3: return MAX((NSInteger)1, (NSInteger)MIN((NSUInteger)8, self.savedRecords.count));
         default: return 3;
     }
 }

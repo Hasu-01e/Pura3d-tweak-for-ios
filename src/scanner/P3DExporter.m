@@ -6,6 +6,11 @@
 #import <math.h>
 #import <objc/message.h>
 
+@protocol P3DMDLAssetProto <NSObject>
+- (instancetype)initWithURL:(NSURL *)URL;
+- (BOOL)exportAssetToURL:(NSURL *)URL error:(NSError **)error;
+@end
+
 @implementation P3DExporter
 
 + (NSString *)safeBaseName:(NSString *)name {
@@ -122,14 +127,14 @@
     NSString *dir = [[P3DSpatialStore shared] exportsDirectoryPath];
     NSString *stem = [self safeBaseName:baseName];
     NSArray<NSString *> *exts = @[@".usdz", @".usda"];
-    id asset = ((id (*)(id, SEL, NSURL *))objc_msgSend)([assetCls alloc], initURLSel, objURL);
+    id<P3DMDLAssetProto> asset = [(id<P3DMDLAssetProto>)[assetCls alloc] initWithURL:objURL];
     if (!asset) return objURL;
 
     for (NSString *ext in exts) {
         NSURL *outURL = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:[stem stringByAppendingString:ext]]];
         [[NSFileManager defaultManager] removeItemAtURL:outURL error:nil];
         NSError *err = nil;
-        BOOL ok = ((BOOL (*)(id, SEL, NSURL *, NSError **))objc_msgSend)(asset, exportSel, outURL, &err);
+        BOOL ok = [asset exportAssetToURL:outURL error:&err];
         if (ok && [[NSFileManager defaultManager] fileExistsAtPath:outURL.path]) {
             return outURL;
         }

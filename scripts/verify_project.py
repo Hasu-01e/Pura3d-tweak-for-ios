@@ -141,6 +141,14 @@ def main():
                 # Single-pass C/Obj-C strip of strings, char literals, and comments
                 token_re = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
                 stripped = token_re.sub("", txt)
+                # Catch C stack arrays sized by non-macro `const int` variables (-Werror,-Wgnu-folding-constant)
+                const_ints = set(re.findall(r'\bconst\s+(?:int|NSInteger|NSUInteger|size_t)\s+([a-zA-Z_]\w*)\s*=', stripped))
+                for arr_m in re.finditer(r'\b(?:uint8_t|uint16_t|uint32_t|int|float|double|CGFloat|char|BOOL)\s+\w+\s*\[\s*([^\]]+)\s*\]', stripped):
+                    expr = arr_m.group(1)
+                    for cv in const_ints:
+                        if re.search(rf'\b{re.escape(cv)}\b', expr):
+                            errors.append(f"{os.path.relpath(full, ROOT)} has VLA folded constant array `[{expr}]` using `const` var `{cv}` (-Wgnu-folding-constant)")
+
                 ob = stripped.count("{")
                 cb = stripped.count("}")
                 check(ob == cb, f"Unbalanced braces in {os.path.relpath(full, ROOT)}: {{={ob} vs }}={cb}")

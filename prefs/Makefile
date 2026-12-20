@@ -25,9 +25,9 @@ Pura3DPrefs_FILES = P3DRootListController.m
 Pura3DPrefs_FRAMEWORKS = UIKit Foundation
 Pura3DPrefs_PRIVATE_FRAMEWORKS = Preferences
 Pura3DPrefs_INSTALL_PATH = /Library/PreferenceBundles
-Pura3DPrefs_CFLAGS = -fobjc-arc -I../src/core -Wno-deprecated-declarations $(P3D_PREFS_FLAGS)
-Pura3DPrefs_OBJCFLAGS_arm64e += -miphoneos-version-min=12.0
-Pura3DPrefs_LDFLAGS_arm64e += -miphoneos-version-min=12.0
+Pura3DPrefs_CFLAGS = -fobjc-arc -I../src/core -Wno-deprecated-declarations -Wno-availability $(P3D_PREFS_FLAGS)
+Pura3DPrefs_OBJCFLAGS_arm64e += -miphoneos-version-min=14.0
+Pura3DPrefs_LDFLAGS_arm64e += -miphoneos-version-min=14.0
 
 ifeq ($(THEOS_PACKAGE_SCHEME),roothide)
     Pura3DPrefs_LIBRARIES += roothide

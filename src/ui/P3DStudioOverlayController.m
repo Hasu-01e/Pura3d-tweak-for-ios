@@ -358,12 +358,13 @@
     UIImage *img = self.resolvedImage;
     UIImage *dep = self.resolvedDepthMap;
     P3DPrefs *p = [P3DPrefs shared];
+    CGFloat depthMult = self.parallaxView.depthIntensity / 1.05;
 
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         P3DMesh *mesh = [P3DMeshBuilder buildReliefMeshFromImage:img
                                                         depthMap:dep
                                                   gridResolution:p.meshResolution
-                                                     reliefScale:p.meshReliefScale * (self.parallaxView.depthIntensity / 1.05)
+                                                     reliefScale:p.meshReliefScale * depthMult
                                                   closeBackShell:p.closeBackShell];
         P3DOnMain(^{
             [self.spinner stopAnimating];

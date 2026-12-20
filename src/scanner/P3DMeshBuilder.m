@@ -488,7 +488,7 @@ static BOOL p3d_sample_buffers(UIImage *image, UIImage *depthMap, int w, int h, 
         if (!vBuf || !fBuf || vCount <= 0 || fCount <= 0 || fIdxPerPrim != 3) continue;
         const uint8_t *vPtr = (const uint8_t *)((void *(*)(id, SEL))objc_msgSend)(vBuf, NSSelectorFromString(@"contents"));
         const uint8_t *fPtr = (const uint8_t *)((void *(*)(id, SEL))objc_msgSend)(fBuf, NSSelectorFromString(@"contents"));
-        const uint8_t *nPtr = nil;
+        const uint8_t *nPtr = NULL;
         NSInteger nStride = 0, nOffset = 0;
         if (nSrc) {
             id nBuf = [nSrc valueForKey:@"buffer"];

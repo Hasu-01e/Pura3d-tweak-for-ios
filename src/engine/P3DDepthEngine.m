@@ -5,6 +5,11 @@
 #import <math.h>
 #import <objc/message.h>
 
+@protocol P3DVisionHandlerProto <NSObject>
+- (instancetype)initWithCGImage:(CGImageRef)image options:(NSDictionary *)options;
+- (BOOL)performRequests:(NSArray *)requests error:(NSError **)error;
+@end
+
 @implementation P3DDepthResult
 @end
 
@@ -474,13 +479,11 @@ static BOOL p3d_extract_rgba_buffer(UIImage *image, int targetW, int targetH, ui
     }
     if (!request) return NO;
 
-    SEL initSel = NSSelectorFromString(@"initWithCGImage:options:");
-    id handler = ((id (*)(id, SEL, CGImageRef, NSDictionary *))objc_msgSend)([handlerCls alloc], initSel, cgImage, @{});
+    id<P3DVisionHandlerProto> handler = [(id<P3DVisionHandlerProto>)[handlerCls alloc] initWithCGImage:cgImage options:@{}];
     if (!handler) return NO;
 
     NSError *err = nil;
-    SEL perfSel = NSSelectorFromString(@"performRequests:error:");
-    BOOL ok = ((BOOL (*)(id, SEL, NSArray *, NSError **))objc_msgSend)(handler, perfSel, @[request], &err);
+    BOOL ok = [handler performRequests:@[request] error:&err];
     if (!ok || err) return NO;
 
     NSArray *results = [request valueForKey:@"results"];

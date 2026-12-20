@@ -179,8 +179,8 @@ static inline void P3DOnMain(dispatch_block_t block) {
 static inline UIWindow *P3DKeyWindow(void) {
     UIApplication *app = [UIApplication sharedApplication];
     if (!app) return nil;
-    if ([app respondsToSelector:@selector(connectedScenes)]) {
-        NSSet *scenes = [app performSelector:@selector(connectedScenes)];
+    if ([app respondsToSelector:NSSelectorFromString(@"connectedScenes")]) {
+        NSSet *scenes = [app valueForKey:@"connectedScenes"];
         Class windowSceneClass = NSClassFromString(@"UIWindowScene");
         for (id scene in scenes) {
             if (windowSceneClass && [scene isKindOfClass:windowSceneClass]) {
@@ -227,13 +227,9 @@ static inline UIColor *P3DColorHex(uint32_t hex, CGFloat alpha) {
 static inline void P3DHaptic(NSInteger style) {
     Class genClass = NSClassFromString(@"UIImpactFeedbackGenerator");
     if (!genClass) return;
-    SEL initSel = NSSelectorFromString(@"initWithStyle:");
-    id raw = [genClass alloc];
-    if (![raw respondsToSelector:initSel]) return;
-    id gen = ((id (*)(id, SEL, NSInteger))objc_msgSend)(raw, initSel, style);
-    SEL impSel = NSSelectorFromString(@"impactOccurred");
-    if (gen && [gen respondsToSelector:impSel]) {
-        ((void (*)(id, SEL))objc_msgSend)(gen, impSel);
+    UIImpactFeedbackGenerator *gen = [(UIImpactFeedbackGenerator *)[genClass alloc] initWithStyle:(UIImpactFeedbackStyle)style];
+    if ([gen respondsToSelector:@selector(impactOccurred)]) {
+        [gen impactOccurred];
     }
 }
 
@@ -266,8 +262,7 @@ static inline UIView *P3DMakeGlassView(CGRect frame, CGFloat cornerRadius) {
                 effect = [[glassCls alloc] init];
             }
             if (effect) {
-                SEL initEffSel = NSSelectorFromString(@"initWithEffect:");
-                UIView *vev = ((id (*)(id, SEL, id))objc_msgSend)([vevCls alloc], initEffSel, effect);
+                UIView *vev = [(UIVisualEffectView *)[vevCls alloc] initWithEffect:(UIVisualEffect *)effect];
                 vev.frame = container.bounds;
                 vev.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
                 vev.userInteractionEnabled = NO;
@@ -281,12 +276,9 @@ static inline UIView *P3DMakeGlassView(CGRect frame, CGFloat cornerRadius) {
     if (P3DIsAtLeastIOS(8.0)) {
         Class blurCls = NSClassFromString(@"UIBlurEffect");
         Class vevCls = NSClassFromString(@"UIVisualEffectView");
-        SEL effSel = NSSelectorFromString(@"effectWithStyle:");
-        SEL initEffSel = NSSelectorFromString(@"initWithEffect:");
-        if (blurCls && vevCls && [blurCls respondsToSelector:effSel]) {
-            // UIBlurEffectStyleDark = 2 (available iOS 8 -> iOS 27.2)
-            id blur = ((id (*)(Class, SEL, NSInteger))objc_msgSend)(blurCls, effSel, 2);
-            UIView *vev = ((id (*)(id, SEL, id))objc_msgSend)([vevCls alloc], initEffSel, blur);
+        if (blurCls && vevCls) {
+            UIBlurEffect *blur = [blurCls effectWithStyle:UIBlurEffectStyleDark];
+            UIView *vev = [(UIVisualEffectView *)[vevCls alloc] initWithEffect:blur];
             vev.frame = container.bounds;
             vev.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
             vev.userInteractionEnabled = NO;

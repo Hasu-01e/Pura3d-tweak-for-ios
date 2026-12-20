@@ -57,9 +57,9 @@ Pura3D_CFLAGS = -fobjc-arc \
     -Wno-deprecated-declarations -Wno-availability $(P3D_SCHEME_FLAGS)
 Pura3D_OBJCFLAGS = -fobjc-arc $(P3D_SCHEME_FLAGS)
 
-# Per-architecture minimum OS: arm64e (PAC ABI) requires iOS 12.0+, armv7/arm64 support iOS 7.0
-Pura3D_OBJCFLAGS_arm64e += -miphoneos-version-min=12.0
-Pura3D_LDFLAGS_arm64e += -miphoneos-version-min=12.0
+# Per-architecture minimum OS: modern Xcode PAC arm64e ABI requires iOS 14.0+, armv7/arm64 support iOS 7.0
+Pura3D_OBJCFLAGS_arm64e += -miphoneos-version-min=14.0
+Pura3D_LDFLAGS_arm64e += -miphoneos-version-min=14.0
 
 # Strong-linked frameworks present on every iOS version from iOS 7.0 -> iOS 27.2
 Pura3D_FRAMEWORKS = \

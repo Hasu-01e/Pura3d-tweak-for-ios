@@ -195,7 +195,8 @@
     SEL fetchSel = NSSelectorFromString(@"fetchAssetsWithMediaType:options:");
     if (![assetCls respondsToSelector:fetchSel]) return;
     id fetchRes = ((id (*)(Class, SEL, NSInteger, id))objc_msgSend)(assetCls, fetchSel, 1 /* Image */, opts);
-    id latestAsset = [fetchRes respondsToSelector:@selector(firstObject)] ? [fetchRes performSelector:@selector(firstObject)] : nil;
+    id latestAsset = (fetchRes && [fetchRes respondsToSelector:@selector(firstObject)])
+        ? ((id (*)(id, SEL))objc_msgSend)(fetchRes, @selector(firstObject)) : nil;
     if (!latestAsset) return;
 
     NSString *localID = [latestAsset valueForKey:@"localIdentifier"];
