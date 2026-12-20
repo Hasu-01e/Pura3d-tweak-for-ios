@@ -34,9 +34,60 @@ jobs:
         run: |
           python3 scripts/generate_assets.py
 
-      - name: Install build dependencies (dpkg, ldid, xz, fakeroot)
+      - name: Install build dependencies (dpkg, ldid, xz) & Apple Silicon fakeroot shim
         run: |
-          brew install dpkg ldid xz fakeroot
+          brew install dpkg ldid xz
+          brew uninstall --ignore-dependencies fakeroot 2>/dev/null || true
+          REAL_DPKG_DEB="$(command -v dpkg-deb)"
+          mkdir -p "$HOME/ci-bin/fakes"
+
+          # Real dpkg-deb wrapper that enforces root:root (0:0) ownership natively without libfakeroot.dylib
+          cat <<EOF > "$HOME/ci-bin/fakes/dpkg-deb"
+          #!/bin/bash
+          has_build=0
+          has_root=0
+          for arg in "\$@"; do
+            case "\$arg" in
+              -b|--build) has_build=1 ;;
+              --root-owner-group) has_root=1 ;;
+            esac
+          done
+          if [ "\$has_build" -eq 1 ] && [ "\$has_root" -eq 0 ]; then
+            exec "$REAL_DPKG_DEB" --root-owner-group "\$@"
+          fi
+          exec "$REAL_DPKG_DEB" "\$@"
+          EOF
+          chmod +x "$HOME/ci-bin/fakes/dpkg-deb"
+          ln -sf "$HOME/ci-bin/fakes/dpkg-deb" "$HOME/ci-bin/dpkg-deb"
+
+          # No-op chown/chgrp inside simulated root (dpkg-deb --root-owner-group writes 0:0 directly)
+          printf '#!/bin/bash\nexit 0\n' > "$HOME/ci-bin/fakes/chown"
+          printf '#!/bin/bash\nexit 0\n' > "$HOME/ci-bin/fakes/chgrp"
+          chmod +x "$HOME/ci-bin/fakes/chown" "$HOME/ci-bin/fakes/chgrp"
+
+          # Apple Silicon-safe fakeroot shim (avoids Homebrew arm64 libfakeroot.dylib abort on arm64e /bin/sh)
+          cat <<'EOF' > "$HOME/ci-bin/fakeroot"
+          #!/bin/bash
+          save_file=""
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -s) save_file="$2"; shift 2 ;;
+              -i|-l|-f|-b) shift 2 ;;
+              -u|--unknown-is-real|-h|--help|-v|--version) shift ;;
+              --) shift; break ;;
+              -*) shift ;;
+              *) break ;;
+            esac
+          done
+          if [ -n "$save_file" ]; then
+            mkdir -p "$(dirname "$save_file")"
+            touch "$save_file"
+          fi
+          export PATH="$HOME/ci-bin/fakes:$PATH"
+          exec "$@"
+          EOF
+          chmod +x "$HOME/ci-bin/fakeroot"
+          echo "$HOME/ci-bin" >> "$GITHUB_PATH"
 
       - name: Setup RootHide-compatible Theos & iOS SDKs
         run: |
@@ -54,13 +105,13 @@ jobs:
         run: |
           make clean
           make package FINALPACKAGE=1 ARCHS="arm64 arm64e" TARGET="iphone:clang:14.5:7.0"
+          mkdir -p dist_debs
+          cp packages/*.deb dist_debs/
           if [ -d "$THEOS/sdks/iPhoneOS11.2.sdk" ]; then
             echo "Building optional armv7 legacy 32-bit slice for iOS 7-10..."
             make clean || true
             make FINALPACKAGE=1 LEGACY_32BIT=1 ARCHS="armv7" TARGET="iphone:clang:11.2:7.0" || echo "armv7 slice skipped on current Xcode toolchain"
           fi
-          mkdir -p dist_debs
-          cp packages/*.deb dist_debs/
 
       - name: Build Rootless Package (iphoneos-arm64 | iOS 15.0 – iOS 27.2 beta 2)
         run: |
@@ -83,6 +134,11 @@ jobs:
           cp dist_debs/*.deb repo/debs/
           python3 scripts/generate_repo.py
           ls -la repo/ repo/debs/
+          for d in repo/debs/*.deb; do
+            echo "=== Inspecting $d ==="
+            dpkg-deb -I "$d"
+            dpkg-deb -c "$d"
+          done
 
       - name: Upload built DEBs artifact
         uses: actions/upload-artifact@v4
