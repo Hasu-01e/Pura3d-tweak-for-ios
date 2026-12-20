@@ -8,34 +8,34 @@
 
 ---
 
-## 📦 Thêm Repo vào Sileo, Zebra, Cydia, Saily (1 chạm)
+## 📦 Thêm repo vào Sileo, Zebra, Cydia, Saily (1 chạm)
 
 <p align="center">
-  <a href="https://Hasu-01e.github.io/REPO/add/sileo.html">
+  <a href="https://hasu-01e.github.io/Pura3d-tweak-for-ios/add/sileo.html">
     <img src="https://img.shields.io/badge/Add%20to-Sileo-20A8CC?style=for-the-badge&logo=apple&logoColor=white" alt="Add to Sileo">
   </a>
-  <a href="https://Hasu-01e.github.io/REPO/add/zebra.html">
+  <a href="https://hasu-01e.github.io/Pura3d-tweak-for-ios/add/zebra.html">
     <img src="https://img.shields.io/badge/Add%20to-Zebra-22252E?style=for-the-badge&logo=apple&logoColor=white" alt="Add to Zebra">
   </a>
-  <a href="https://Hasu-01e.github.io/REPO/add/cydia.html">
+  <a href="https://hasu-01e.github.io/Pura3d-tweak-for-ios/add/cydia.html">
     <img src="https://img.shields.io/badge/Add%20to-Cydia-8C5C34?style=for-the-badge&logo=apple&logoColor=white" alt="Add to Cydia">
   </a>
-  <a href="https://Hasu-01e.github.io/REPO/add/saily.html">
+  <a href="https://hasu-01e.github.io/Pura3d-tweak-for-ios/add/saily.html">
     <img src="https://img.shields.io/badge/Add%20to-Saily-1DB954?style=for-the-badge&logo=apple&logoColor=white" alt="Add to Saily">
   </a>
 </p>
 
 **URL nguồn APT thủ công (dùng chung cho cả Rootful, Rootless & RootHide):**
 ```text
-https://Hasu-01e.github.io/REPO/
+https://hasu-01e.github.io/Pura3d-tweak-for-ios/
 ```
 
 | Trình quản lý gói | Liên kết URL Scheme gốc |
 | --- | --- |
-| **Sileo** | `sileo://source/https://Hasu-01e.github.io/REPO/` |
-| **Zebra** | `zbra://sources/add/https://Hasu-01e.github.io/REPO/` |
-| **Cydia** | `cydia://url/https://cydia.saurik.com/api/share#?source=https://Hasu-01e.github.io/REPO/` |
-| **Saily** | `apt-repo://https://Hasu-01e.github.io/REPO/` |
+| **Sileo** | `sileo://source/https://hasu-01e.github.io/Pura3d-tweak-for-ios/` |
+| **Zebra** | `zbra://sources/add/https://hasu-01e.github.io/Pura3d-tweak-for-ios/` |
+| **Cydia** | `cydia://url/https://cydia.saurik.com/api/share#?source=https://hasu-01e.github.io/Pura3d-tweak-for-ios/` |
+| **Saily** | `apt-Pura3d-tweak-for-ios://https://hasu-01e.github.io/Pura3d-tweak-for-ios/` |
 
 ---
 
@@ -84,22 +84,6 @@ https://Hasu-01e.github.io/REPO/
   - **Wavefront 3D (`.obj` + `.mtl` + Texture `.png`)** (mở trên Blender, Cinema4D, macOS Preview)
   - **Stanford Point Cloud & Mesh (`.ply`)**
   - **Video 3D Dynamic `.mp4` 60FPS / 30FPS** lưu thẳng vào Thư viện Ảnh để chia sẻ TikTok, Instagram, Facebook, Zalo!
-
----
-
-## 🚀 Đưa lên GitHub & Tự động xuất bản APT Repo (Sileo / Zebra / Cydia / Saily)
-
-1. **Tạo repository mới trên GitHub** (ví dụ: `ten-cua-ban/pura3d-repo`).
-2. *(Tùy chọn)* Chạy lệnh sau tại máy cá nhân để gắn sẵn tên GitHub của bạn vào README & toàn bộ đường dẫn repo:
-   ```bash
-   python scripts/configure_repo.py <ten-github-cua-ban> <ten-repo>
-   ```
-3. **Đẩy toàn bộ thư mục dự án lên nhánh `main`** trên GitHub.
-4. Vào **Settings → Pages → Build and deployment → Source** chọn **GitHub Actions**.
-5. GitHub Actions (`.github/workflows/build-and-deploy.yml`) sẽ **tự động**:
-   - Biên dịch trọn bộ 3 tệp `.deb`: **Rootful (`iphoneos-arm`)**, **Rootless (`iphoneos-arm64`)**, **RootHide (`iphoneos-arm64e`)**.
-   - Tạo biểu tượng, banner và chỉ mục APT (`Packages`, `Packages.gz`, `Packages.bz2`, `Packages.xz`, `Release`) rồi xuất bản lên `https://<ten-github>.github.io/<ten-repo>/`.
-   - Khi đẩy tag (vd: `git tag v1.0.0 && git push --tags`), tự động tạo **GitHub Release** đính kèm đủ 3 gói `.deb`.
 
 ---
 
